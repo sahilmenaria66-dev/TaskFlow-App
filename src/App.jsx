@@ -17,7 +17,6 @@ export default function App() {
         <ShowALLPages />
         <section className="mt-6 w-full">
           <Routes>
-            <Route path="/" element={<Navigate to="/notefound" replace />} />
             <Route path="/all" element={<All />} />
             <Route path="/pending" element={<Pending />} />
             <Route path="/complate" element={<Complate />} />
