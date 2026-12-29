@@ -1,0 +1,2 @@
+The original repository's hero.png, react.svg, and vite.svg are not imported by any of the reviewed src code.
+They were not copied into this package. If you use one of these assets elsewhere in your local project, copy the original files from your existing src/assets folder into this folder.
