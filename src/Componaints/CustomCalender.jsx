@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
+import { CalendarDays } from 'lucide-react';
 
 const CustomCalender = ({ value, onChange, closeCalendar }) => {
 
@@ -12,11 +13,7 @@ const CustomCalender = ({ value, onChange, closeCalendar }) => {
   const [month, setMonth] = useState(today.getMonth());
   const [year, setYear] = useState(today.getFullYear());
 
-  const [selectedValue, setSelectedValue] = useState(value || '');
-
   useEffect(() => {
-    setSelectedValue(value || '');
-
     if (value) {
       const [d, m, y] = value.split('-').map(Number);
 
@@ -44,19 +41,12 @@ const CustomCalender = ({ value, onChange, closeCalendar }) => {
     (_, index) => today.getFullYear() - 50 + index
   );
 
-  const selectDate = (newDay, newMonth = month, newYear = year) => {
-
+  const selectDate = () => {
     const formattedDate = [
-      String(newDay).padStart(2, '0'),
-      String(newMonth + 1).padStart(2, '0'),
-      newYear
+      String(day).padStart(2, '0'),
+      String(month + 1).padStart(2, '0'),
+      year
     ].join('-');
-
-    setDay(newDay);
-    setMonth(newMonth);
-    setYear(newYear);
-
-    setSelectedValue(formattedDate);
 
     onChange?.(formattedDate);
 
@@ -65,19 +55,20 @@ const CustomCalender = ({ value, onChange, closeCalendar }) => {
   };
 
   return (
-     <div className="relative inline-block w-[150px] max-w-[calc(80vw-20px)] sm:w-[140px]">
+    <div className="relative inline-flex items-center justify-center w-[42px] sm:w-[50px] mr-[10px] shrink-0">
 
-      <input
-        type="text"
-        value={selectedValue}
-        placeholder="DD-MM-YYYY"
-        readOnly
+      {/* Calendar Button */}
+
+      <button
+        type="button"
         onClick={() => setShowCalendar(!showCalendar)}
-        className="w-[140px] max-w-full bg-[#1B1E27] border border-[#334155] rounded-lg px-3 py-2 text-white outline-none cursor-pointer"
-      />
+        className="w-[42px] h-[42px] sm:w-[50px] sm:h-[50px] flex items-center justify-center bg-[#1B1E27] border border-[#334155] rounded-lg"
+      >
+        <CalendarDays size={22} className="text-white" />
+      </button>
 
       {showCalendar && (
-        <div className="absolute top-full left-0 mt-2 z-50 w-[260px] max-w-[calc(100vw-32px)] bg-[#1B1E27] border border-[#334155] rounded-xl p-4 shadow-xl">
+        <div className="absolute top-full right-0 mt-2 z-50 w-[260px] max-w-[calc(100vw-32px)] bg-[#1B1E27] border border-[#334155] rounded-xl p-4 shadow-xl">
 
           {/* Date Header */}
 
@@ -113,12 +104,11 @@ const CustomCalender = ({ value, onChange, closeCalendar }) => {
 
           {activeTab === 'date' && (
             <div className="grid grid-cols-7 gap-2">
-
               {days.map((item) => (
                 <button
                   type="button"
                   key={item}
-                  onClick={() => selectDate(item)}
+                  onClick={() => setDay(item)}
                   className={`p-2 rounded-lg text-sm ${
                     day === item
                       ? 'bg-[#7C3AED] text-white'
@@ -128,7 +118,6 @@ const CustomCalender = ({ value, onChange, closeCalendar }) => {
                   {item}
                 </button>
               ))}
-
             </div>
           )}
 
@@ -136,7 +125,6 @@ const CustomCalender = ({ value, onChange, closeCalendar }) => {
 
           {activeTab === 'month' && (
             <div className="grid grid-cols-3 gap-2">
-
               {months.map((item, index) => (
                 <button
                   type="button"
@@ -160,7 +148,6 @@ const CustomCalender = ({ value, onChange, closeCalendar }) => {
                   {item.slice(0, 3)}
                 </button>
               ))}
-
             </div>
           )}
 
@@ -168,7 +155,6 @@ const CustomCalender = ({ value, onChange, closeCalendar }) => {
 
           {activeTab === 'year' && (
             <div className="grid grid-cols-3 gap-2 max-h-48 overflow-y-auto">
-
               {years.map((item) => (
                 <button
                   type="button"
@@ -192,9 +178,18 @@ const CustomCalender = ({ value, onChange, closeCalendar }) => {
                   {item}
                 </button>
               ))}
-
             </div>
           )}
+
+          {/* Done Button */}
+
+          <button
+            type="button"
+            onClick={selectDate}
+            className="w-full mt-4 bg-[#7C3AED] hover:bg-[#6D28D9] text-white py-2 rounded-lg"
+          >
+            Done
+          </button>
 
         </div>
       )}
