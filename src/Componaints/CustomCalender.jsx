@@ -65,7 +65,7 @@ const CustomCalender = ({ value, onChange, closeCalendar }) => {
   };
 
   return (
-     <div className="relative inline-block w-[220px] max-w-[calc(100vw-40px)] sm:w-[300px]">
+     <div className="relative inline-block w-[150px] max-w-[calc(80vw-20px)] sm:w-[140px]">
 
       <input
         type="text"
