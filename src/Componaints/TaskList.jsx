@@ -3,12 +3,28 @@ import { Trash2 } from 'lucide-react';
 import { SetColor } from '../Context/DataContext';
 
 export default function TaskList({ filter = 'all' }) {
-  const { tasks, lineCut, deleteTask, toggleTask } = useContext(SetColor);
-  const visibleTasks = tasks
-    .map((task, index) => ({ task, index, completed: Boolean(lineCut[index]) }))
-    .filter(({ completed }) => filter === 'all' || (filter === 'completed' ? completed : !completed));
 
+  const formatDate = (date) => {
+  if (!date) return '';
+
+  const [first, second, third] = date.split('-');
+
+  // Already DD-MM-YYYY
+  if (first.length === 2) {
+    return date;
+  }
+
+  // Convert YYYY-MM-DD to DD-MM-YYYY
+  return `${third}-${second}-${first}`;
+};
+
+  const { tasks, lineCut, deleteTask, toggleTask , taksDates , } = useContext(SetColor);
+  const visibleTasks = tasks
+    .map((task, index) => ({ task, index, date:taksDates [index], completed: Boolean(lineCut[index]) }))
+    .filter(({ completed }) => filter === 'all' || (filter === 'completed' ? completed : !completed));
+   
   return (
+    
     <div className="mt-0  min-h-60 w-full rounded-2xl border border-[#273244] bg-[#1B1E27]  p-3 sm:p-5">
       {visibleTasks.length === 0 ? (
         <div className="flex min-h-32 items-center justify-center px-4 text-center text-sm text-[#8491A5]">
@@ -16,7 +32,7 @@ export default function TaskList({ filter = 'all' }) {
         </div>
       ) : (
         <ul className="flex flex-col gap-2.5">
-          {visibleTasks.map(({ task, index, completed }) => (
+          {visibleTasks.map(({ task, index, completed,date }) => (
             <li key={index} className="flex min-h-12 w-full items-center gap-3 rounded-xl border border-[#334155] bg-[#171B24] px-3 py-2 sm:px-4">
               <input
                 type="checkbox"
@@ -28,6 +44,11 @@ export default function TaskList({ filter = 'all' }) {
               <span className={`min-w-0 flex-1 break-words text-sm font-medium sm:text-base ${completed ? 'text-[#7C8798] line-through' : 'text-white'}`}>
                 {task}
               </span>
+
+             <span className="shrink-0 text-xs text-[#94A3B8]">
+              {formatDate(date)}
+              </span>              
+ 
               <button
                 type="button"
                 onClick={() => deleteTask(index)}
